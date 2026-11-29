@@ -11,6 +11,65 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
+  <!-- MODAL: Gildru- og villusafn fyrir A4-blaðið -->
+  <div id="a4-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="a4-modal-title">
+    <div class="bg-white w-full max-w-2xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden animate-card max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-slate-200 bg-rose-50/60">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">📋</span>
+          <div>
+            <h2 id="a4-modal-title" class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Gildru- og villusafn fyrir A4-blaðið</h2>
+            <p class="text-xs text-slate-500">Algengar prófgildrur og þínar eigin glósur (vistast í vafranum)</p>
+          </div>
+        </div>
+        <button id="close-a4-modal-btn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-200/70 transition" aria-label="Loka glugga">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+        <!-- Bæta við eigin glósu -->
+        <form id="a4-add-form" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-600">Bæta við eigin glósu á A4-listann</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="a4-title-input" type="text" maxlength="60" placeholder="Efni / titill (t.d. Math.pow)" class="sm:col-span-1 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-400" />
+            <input id="a4-note-input" type="text" maxlength="220" placeholder="Stutt regla eða gildra til að muna..." class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-400" />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span id="a4-form-error" class="text-xs text-rose-600 hidden">Skrifaðu bæði titil og stutta reglu.</span>
+            <button type="submit" class="ml-auto px-3.5 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700 transition">
+              + Bæta við glósu
+            </button>
+          </div>
+        </form>
+
+        <!-- Eigin glósur -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Þínar glósur</h3>
+          <div id="a4-custom-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Innbyggt gildrusafn -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Helstu Java-prófgildrurnar</h3>
+          <div id="a4-builtin-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div class="px-5 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button id="a4-copy-btn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-semibold hover:bg-slate-100 transition inline-flex items-center gap-1.5">
+          <span>📋</span>
+          <span id="a4-copy-label">Afrita allt sem texta</span>
+        </button>
+        <button id="close-a4-footer-btn" type="button" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-semibold hover:bg-blue-700 transition ml-auto">
+          Loka
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     tailwind.config = {
       theme: {
@@ -85,6 +144,12 @@
             Hluti 3
           </a>
         </nav>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="open-a4-btn" type="button" class="h-7 px-2.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition inline-flex items-center gap-1 whitespace-nowrap" title="Gildru- og villusafn fyrir A4-blaðið">
+            <span>📋</span>
+            <span>A4-safn</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -178,11 +243,11 @@
               </div>
               <div>
                 <h3 class="text-lg font-bold text-slate-900">Hluti 3: OOP &amp; Undantekningar</h3>
-                <p class="text-xs text-slate-500">5 kaflar • 36 spurningar</p>
+                <p class="text-xs text-slate-500">5 kaflar • 129 spurningar</p>
               </div>
             </div>
             <span id="p3-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
-              0 / 36
+              0 / 129
             </span>
           </div>
 
@@ -256,7 +321,7 @@
     document.getElementById('p2-bar').style.width = `${Math.min(100, Math.round((p2Done / p2Total) * 100))}%`;
 
     const p3Done = readSavedDoneCount('java_profbudir_hluti3_progress_v1');
-    const p3Total = 36;
+    const p3Total = 129;
     document.getElementById('p3-badge').textContent = `${p3Done} / ${p3Total}`;
     document.getElementById('p3-bar').style.width = `${Math.min(100, Math.round((p3Done / p3Total) * 100))}%`;
 
@@ -280,6 +345,210 @@
       homeTipIdx = (homeTipIdx + 1) % HOME_TIPS.length;
       renderHomeTip();
     });
+
+    // --- GILDRA- OG VILLUSAFN FYRIR A4-BLAÐIÐ ---
+    const A4_STORAGE_KEY = 'java_profbudir_a4_notes_v1';
+    const BUILTIN_A4_TRAPS = [
+      { id: 'b1', title: 'Heiltöludeiling vs. double', note: '5 / 2 gefur 2 (ekki 2.5). Notaðu (double) summa / n eða 2.0 áður en deilt er.' },
+      { id: 'b2', title: 'Postfix vs. Prefix (i++ / ++i)', note: 'x = i++ notar gamla gildið fyrst og hækkar svo; x = ++i hækkar fyrst og notar nýja gildið.' },
+      { id: 'b3', title: 'String óbreytanleiki vs. fylki', note: 's.toUpperCase() breytir EKKI s (þarf s = s.toUpperCase();). Breyting á a[0] í aðferð breytir upprunalega fylkinu vegna tilvísunar.' },
+      { id: 'b4', title: '== vs. .equals()', note: '== á strengi og hluti ber saman minnistilvísanir; notaðu ALLTAF a.equals(b) fyrir innihald strengja.' },
+      { id: 'b5', title: 'a.length vs. s.length()', note: 'Fylki nota .length án sviga; strengir nota .length() með svigum. Lögleg sæti eru 0 upp í length - 1.' },
+      { id: 'b6', title: 'return vs. System.out.println', note: 'Lestu fyrirmælin vel: ef aðferð á að SKILA gildi þarf return, og return á að standa utan lykkju þegar lagt er saman/talið.' },
+      { id: 'b7', title: 'null og NullPointerException', note: 'Athugaðu s != null && s.length() > 0 í þessari röð áður en þú kallar á aðferðir á hlut.' },
+      { id: 'b8', title: 'Smiðir og this', note: 'Smiður hefur sama nafn og klasinn og ENGA skilatýpu (ekki void). Notaðu this.x = x; til að aðgreina tilviksbreytu frá stika.' },
+      { id: 'b9', title: 'super(...) í undirklasa', note: 'Kall á super(...) í smið undirklasa VERÐUR að vera allra fyrsta línan í smiðnum.' },
+      { id: 'b10', title: 'abstract klasar og interface', note: 'Ekki er hægt að búa til hlut beint með new af abstract klasa eða interface; erfðir nota extends en skil implements.' }
+    ];
+
+    function loadA4State() {
+      try {
+        const raw = localStorage.getItem(A4_STORAGE_KEY);
+        if (!raw) return { customNotes: [], excludedBuiltinIds: [] };
+        const d = JSON.parse(raw);
+        return {
+          customNotes: Array.isArray(d.customNotes) ? d.customNotes : [],
+          excludedBuiltinIds: Array.isArray(d.excludedBuiltinIds) ? d.excludedBuiltinIds : []
+        };
+      } catch (e) {
+        return { customNotes: [], excludedBuiltinIds: [] };
+      }
+    }
+
+    function saveA4State(a4) {
+      try {
+        localStorage.setItem(A4_STORAGE_KEY, JSON.stringify(a4));
+      } catch (e) {}
+    }
+
+    function escA4(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function buildA4PlainText() {
+      const a4 = loadA4State();
+      const lines = ['=== JAVA PRÓFBÚÐIR – A4 GILDRA- OG VILLUSAFN ===', ''];
+      const activeCustom = a4.customNotes.filter(n => n.included !== false);
+      if (activeCustom.length > 0) {
+        lines.push('--- Þínar glósur ---');
+        activeCustom.forEach(n => lines.push(`• ${n.title}: ${n.note}`));
+        lines.push('');
+      }
+      const activeBuiltins = BUILTIN_A4_TRAPS.filter(t => !a4.excludedBuiltinIds.includes(t.id));
+      if (activeBuiltins.length > 0) {
+        lines.push('--- Helstu Java-gildrurnar ---');
+        activeBuiltins.forEach(t => lines.push(`• ${t.title}: ${t.note}`));
+      }
+      return lines.join('\n');
+    }
+
+    function renderA4Modal() {
+      const a4 = loadA4State();
+      const customEl = document.getElementById('a4-custom-list');
+      const builtinEl = document.getElementById('a4-builtin-list');
+      if (!customEl || !builtinEl) return;
+
+      if (a4.customNotes.length === 0) {
+        customEl.innerHTML = '<p class="text-xs text-slate-500 italic">Engar eigin glósur ennþá — bættu við glósu hér að ofan.</p>';
+      } else {
+        customEl.innerHTML = a4.customNotes.map(n => {
+          const checked = n.included !== false;
+          return `
+            <div class="p-3 rounded-xl border ${checked ? 'border-rose-200 bg-rose-50/40' : 'border-slate-200 bg-slate-50 opacity-65'} flex items-start justify-between gap-2.5">
+              <label class="flex items-start gap-2.5 cursor-pointer min-w-0 flex-1">
+                <input type="checkbox" data-a4-toggle-custom="${escA4(n.id)}" ${checked ? 'checked' : ''} class="mt-0.5 rounded border-slate-300 text-rose-600 focus:ring-rose-500" />
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-sm font-bold text-slate-900">${escA4(n.title)}</div>
+                  <div class="text-xs text-slate-700 mt-0.5 leading-relaxed">${escA4(n.note)}</div>
+                </div>
+              </label>
+              <button type="button" data-a4-del-custom="${escA4(n.id)}" class="px-2 py-1 rounded-lg text-xs font-semibold text-rose-700 hover:bg-rose-100 transition shrink-0" title="Eyða glósu">Eyða</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      builtinEl.innerHTML = BUILTIN_A4_TRAPS.map(t => {
+        const checked = !a4.excludedBuiltinIds.includes(t.id);
+        return `
+          <label class="p-3 rounded-xl border ${checked ? 'border-slate-200 bg-white' : 'border-slate-200 bg-slate-50 opacity-60'} flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" data-a4-toggle-builtin="${t.id}" ${checked ? 'checked' : ''} class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-bold text-slate-900">${escA4(t.title)}</div>
+              <div class="text-xs text-slate-700 mt-0.5 leading-relaxed">${escA4(t.note)}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      customEl.querySelectorAll('input[data-a4-toggle-custom]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = cb.getAttribute('data-a4-toggle-custom');
+          const cur = loadA4State();
+          const item = cur.customNotes.find(x => x.id === id);
+          if (item) item.included = cb.checked;
+          saveA4State(cur);
+          renderA4Modal();
+        });
+      });
+
+      customEl.querySelectorAll('button[data-a4-del-custom]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-a4-del-custom');
+          const cur = loadA4State();
+          cur.customNotes = cur.customNotes.filter(x => x.id !== id);
+          saveA4State(cur);
+          renderA4Modal();
+        });
+      });
+
+      builtinEl.querySelectorAll('input[data-a4-toggle-builtin]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = cb.getAttribute('data-a4-toggle-builtin');
+          const cur = loadA4State();
+          if (cb.checked) {
+            cur.excludedBuiltinIds = cur.excludedBuiltinIds.filter(x => x !== id);
+          } else if (!cur.excludedBuiltinIds.includes(id)) {
+            cur.excludedBuiltinIds.push(id);
+          }
+          saveA4State(cur);
+          renderA4Modal();
+        });
+      });
+    }
+
+    function openA4Modal() {
+      renderA4Modal();
+      const m = document.getElementById('a4-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeA4Modal() {
+      const m = document.getElementById('a4-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.getElementById('open-a4-btn').addEventListener('click', openA4Modal);
+    document.getElementById('close-a4-modal-btn').addEventListener('click', closeA4Modal);
+    document.getElementById('close-a4-footer-btn').addEventListener('click', closeA4Modal);
+    document.getElementById('a4-modal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('a4-modal')) closeA4Modal();
+    });
+
+    document.getElementById('a4-add-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const titleInp = document.getElementById('a4-title-input');
+      const noteInp = document.getElementById('a4-note-input');
+      const errEl = document.getElementById('a4-form-error');
+      const title = titleInp.value.trim();
+      const note = noteInp.value.trim();
+      if (!title || !note) {
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      const cur = loadA4State();
+      cur.customNotes.unshift({ id: 'c_' + Date.now(), title, note, included: true });
+      saveA4State(cur);
+      titleInp.value = '';
+      noteInp.value = '';
+      renderA4Modal();
+    });
+
+    document.getElementById('a4-copy-btn').addEventListener('click', () => {
+      const text = buildA4PlainText();
+      const lbl = document.getElementById('a4-copy-label');
+      const showCopied = () => {
+        lbl.textContent = 'Afritað ✓';
+        setTimeout(() => { lbl.textContent = 'Afrita allt sem texta'; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showCopied();
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showCopied();
+      }
+    });
+
   </script>
 </body>
 </html>
